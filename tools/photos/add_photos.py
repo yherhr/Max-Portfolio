@@ -21,35 +21,28 @@ PHOTOS = REPO / "img/photos"
 SITE = "https://maxkmedia.com"
 
 PHOTOS_NEW = [
-    # key, source, slug, caption, alt, licensable, pages
-    dict(src="5336.jpg", slug="formal-grand-entrance-blue-satin-gown",
-         cap="The grand entrance, formal night",
-         alt="Guest in a pale blue satin gown making her entrance at a formal dinner while the room watches from the tables",
-         lic=False, events=True),
-    dict(src="5362.jpg", slug="formal-friends-jasmine-pergola",
-         cap="Friends before the formal",
-         alt="Four friends in red, blue, black and burgundy gowns holding hands in a line under a jasmine-covered pergola",
-         lic=False, events=True),
-    dict(src="5255.jpg", slug="formal-couple-red-gown-old-tree",
-         cap="Formal portraits under the old tree",
-         alt="Couple at a formal, one in a red lace gown and one in a black suit with a red tie and sunglasses, in front of a large tree",
-         lic=False, events=True),
-    dict(src="5381.jpg", slug="formal-friends-lit-stone-stairs",
-         cap="Lit stairs at dusk",
-         alt="Two friends in formal dresses standing on a sandstone staircase lit from beneath each step at dusk",
-         lic=False, events=True),
-    dict(src="2813.jpg", slug="red-spire-lodge-misty-forest-japan",
-         cap="Red spire in the autumn mist, Japan",
-         alt="Timber lodge with a red pointed spire roof in front of a forested hillside turning autumn colours under low mist in Japan",
-         lic=True, events=False),
-    dict(src="2682.jpg", slug="mountain-town-low-cloud-japan",
-         cap="Low cloud over a mountain town, Japan",
-         alt="Cloud rolling down forested mountains above the rooftops, power poles and sheds of a small town in Japan",
-         lic=True, events=False),
-    dict(src="3514.jpg", slug="koi-carp-pond-overhead",
-         cap="Koi from above",
-         alt="Three orange koi carp swimming over a dark green pond floor, photographed from above",
-         lic=True, events=False),
+    # Batch of 29 Nov 2026: "3 Stooges" country golden-hour car shoot (Drive: Work LT/3 Stooges).
+    # _DSC5662 not used: same frame as _DSC5662-2 with a slightly earlier grade.
+    dict(src="_DSC5535.jpg", slug="white-nissan-skyline-r34-coupe-golden-hour",
+         cap="R34 Skyline coupe under a broken sky",
+         alt="White Nissan Skyline R34 coupe on gunmetal six-spoke wheels, parked on gravel beside a farm fence with rolling hills and golden storm light behind",
+         lic=True),
+    dict(src="_DSC5544.jpg", slug="white-nissan-skyline-r34-storm-clouds-valley",
+         cap="Skyline below the storm clouds",
+         alt="White R34 Skyline coupe low in the frame under towering grey storm clouds, with green paddocks and hills stretching away behind the fence line",
+         lic=True),
+    dict(src="_DSC5568.jpg", slug="nissan-skyline-r34-front-wheel-detail",
+         cap="Front corner detail, R34 Skyline",
+         alt="Close crop of a white R34 Skyline's front guard, headlight and gunmetal six-spoke wheel, with blurred hills and long grass behind",
+         lic=True),
+    dict(src="_DSC5662-2.jpg", slug="white-ford-falcon-xr8-ute-country-sunset",
+         cap="FG Falcon XR8 ute at last light",
+         alt="White Ford Falcon XR8 ute with a sports bar parked on a gravel pad beside a barbed-wire fence, light breaking through dark clouds over farmland",
+         lic=True),
+    dict(src="_DSC5779.jpg", slug="ford-falcon-xr8-ute-sun-flare-skyline-foreground",
+         cap="Ute and Skyline, sun through the cloud",
+         alt="White Falcon XR8 ute lit by low sun across a gravel pad, the roof of a white Skyline out of focus in the foreground and the sun breaking through cloud over the hills",
+         lic=True),
 ]
 
 XMP_BASE = (
@@ -155,12 +148,12 @@ if __name__ == "__main__":
     for p in PHOTOS_NEW:
         build_images(p)
         print("built", p["slug"], p["W"], p["H"])
-    events = [p for p in PHOTOS_NEW if p["events"]]
-    travel = [p for p in PHOTOS_NEW if not p["events"]]
-    add_to_gallery("photography/events-portraits.html", events, "../", "photography/events-portraits.html")
-    # All work: formals beside the other event frames, travel after the GT-R (the other Japan frame)
-    add_to_gallery("photography.html", events, "", "photography.html", after_slug="friends-hugging-sunset")
-    add_to_gallery("photography.html", travel, "", "photography.html", after_slug="bronze-nissan-gt-r-street-japan")
-    today = sys.argv[3] if len(sys.argv) > 3 else "2026-11-24"
-    sitemap(f"{SITE}/photography/events-portraits.html", events, today)
-    sitemap(f"{SITE}/photography.html", events + travel, today)
+    # Newest car work first on the Automotive page (after the GT-R lead frame);
+    # on All work, after the formal set so the top of the page stays mixed.
+    add_to_gallery("photography/automotive.html", PHOTOS_NEW, "../", "photography/automotive.html",
+                   after_slug="bronze-nissan-gt-r-street-japan")
+    add_to_gallery("photography.html", PHOTOS_NEW, "", "photography.html",
+                   after_slug="formal-friends-lit-stone-stairs")
+    today = sys.argv[3] if len(sys.argv) > 3 else "2026-11-29"
+    sitemap(f"{SITE}/photography/automotive.html", PHOTOS_NEW, today)
+    sitemap(f"{SITE}/photography.html", PHOTOS_NEW, today)
