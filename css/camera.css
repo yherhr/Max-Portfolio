@@ -1,0 +1,156 @@
+/* Max K Media  camera.css
+   Interactive wireframe camera (photography.html). Pairs with js/camera.js.
+   Uses the page's own tokens: --leaf, --amber, --bone, --smoke, --line... */
+
+.cam-sec{border-top:1px solid var(--line)}
+.cam-sec:not(.is-ready){display:none}
+
+.cam{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+@media (min-width:1001px){.cam__stage{position:sticky;top:calc(var(--head-h) + 24px)}}
+@media (max-width:1000px){.cam{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Stage ---------- */
+.cam__stage{position:relative;border:1px solid var(--line-leaf);padding:clamp(10px,2.4vw,32px) clamp(10px,2.4vw,32px) clamp(12px,1.6vw,20px);
+  background:
+    linear-gradient(rgba(157,185,138,.055) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,rgba(157,185,138,.055) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(160deg,var(--moss-deep),var(--surface))}
+.cam__svg{width:100%;height:auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .3s var(--ease)}
+.cam-sec:not(.is-on) .cam__svg{opacity:0}
+.cam__cap{margin-top:10px;min-height:2.8em;font-size:.875rem;line-height:1.4;color:var(--smoke)}
+
+/* Linework */
+.cam__svg .ln{fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s var(--ease)}
+.cam__svg .ln--soft{stroke-opacity:.5}
+.cam__svg .ln--thin{stroke-width:1.2}
+.cam__svg .cn{fill:none;stroke:var(--leaf);stroke-opacity:.3;stroke-width:1;stroke-dasharray:3 5}
+.cam-sec.is-on:not(.is-live) .cam__svg .ln{transition:stroke-dashoffset 1.15s var(--ease)}
+.cam__svg text,.cam__svg .cn,.cam__grille,.cam__pin,.cam__lead,.cam__index,.cam__knurl{transition:opacity .6s var(--ease)}
+.cam-sec:not(.is-live) .cam__svg text,.cam-sec:not(.is-live) .cam__svg .cn,.cam-sec:not(.is-live) .cam__grille,
+.cam-sec:not(.is-live) .cam__pin,.cam-sec:not(.is-live) .cam__lead,.cam-sec:not(.is-live) .cam__index,
+.cam-sec:not(.is-live) .cam__knurl{opacity:0}
+
+.cam__callouts text{fill:var(--smoke);font:500 11px var(--body);letter-spacing:.16em}
+.cam__lead{fill:none;stroke:var(--smoke);stroke-opacity:.45;stroke-width:1}
+.cam__pin{fill:var(--amber)}
+.cam__wm{font:800 10px var(--display);letter-spacing:.08em;fill:var(--leaf)}
+.cam__wm tspan{fill:var(--amber)}
+.cam__grille circle{fill:var(--leaf);fill-opacity:.35}
+.cam__print{font:600 10px var(--body);letter-spacing:.12em;fill:var(--smoke);transition:fill .2s var(--ease)}
+.cam__index{fill:var(--amber)}
+.cam__knurl line{stroke:var(--leaf);stroke-opacity:.55;stroke-width:1;transition:stroke .2s var(--ease)}
+.cam__modes{transition:transform .38s var(--ease)}
+.cam__modes text{font:700 12px var(--display);letter-spacing:.04em;fill:var(--smoke);transition:fill .2s var(--ease)}
+.cam__modes text.is-on{fill:var(--amber)}
+.cam__evs{transition:transform .3s var(--ease)}
+.cam__evs text{font:700 11px var(--display);fill:var(--smoke);transition:fill .2s var(--ease)}
+.cam__evs text.is-on{fill:var(--amber)}
+.cam__knurl--hidden line{stroke-dasharray:2 2;stroke-opacity:.45}
+.cam__rec{fill:#C2553F}
+.cam__ctl.is-lit .ln{stroke:var(--amber)}
+.cam__ctl.is-lit .cam__print{fill:var(--amber)}
+
+/* Controls */
+.cam__ctl{cursor:pointer}
+.cam__hit{fill:transparent}
+.cam__ctl:not(.cam__screen) *:not(.cam__hit){pointer-events:none}
+.cam__ctl.is-over .ln,.cam__ctl.is-hit .ln{stroke:var(--amber)}
+.cam__ctl.is-over .cam__knurl line,.cam__ctl.is-hit .cam__knurl line{stroke:var(--amber);stroke-opacity:.9}
+.cam__ctl.is-over .cam__print,.cam__ctl.is-hit .cam__print{fill:var(--amber)}
+.cam__release{transition:transform .08s linear}
+.cam__ctl.is-down .cam__release{transform:translateY(5px)}
+.cam__led{fill:var(--surface-2);stroke:var(--leaf);stroke-opacity:.45;stroke-width:1}
+.is-writing .cam__led{fill:var(--amber);animation:camBlink .26s steps(2,jump-none) infinite}
+@keyframes camBlink{to{fill:var(--surface-2)}}
+
+/* Screen */
+.cam__screen{cursor:crosshair}
+.cam__live{opacity:0;transition:opacity .7s var(--ease)}
+.cam-sec.is-live .cam__live{opacity:1}
+.cam__sway{animation:camSway 9s ease-in-out infinite alternate}
+.is-paused .cam__sway,.is-review .cam__sway{animation-play-state:paused}
+@keyframes camSway{0%{transform:translate(0,0)}35%{transform:translate(-4px,2px)}70%{transform:translate(3px,-2px)}100%{transform:translate(-2px,3px)}}
+.cam__grain{mix-blend-mode:overlay;pointer-events:none}
+.cam__vig{pointer-events:none}
+.cam__grid{display:none}
+.is-grid .cam__grid{display:inline}
+.cam__grid path{fill:none;stroke:#fff;stroke-opacity:.26;stroke-width:1}
+.cam__af path{fill:none;stroke:#F2EFE8;stroke-width:1.8;stroke-opacity:.9;transition:stroke .12s linear}
+.is-af .cam__af path{stroke:#fff}
+.is-af-lock .cam__af path{stroke:var(--leaf-hot);stroke-width:2.4}
+.is-clean .cam__osd{display:none}
+.cam__t{font:500 12px var(--body);letter-spacing:.04em;fill:#F2EFE8;font-variant-numeric:tabular-nums}
+.cam__t--big{font-size:14px;font-weight:600}
+.cam__t--amber{fill:var(--amber);font-weight:700}
+.cam__t--badge{fill:var(--void);font-weight:700;font-size:11px}
+.cam__badge{fill:var(--leaf)}
+.cam__batt{fill:none;stroke:#F2EFE8;stroke-width:1.2}
+.cam__batt-nub,.cam__batt-fill{fill:#F2EFE8}
+.cam__bar{fill:#000;fill-opacity:.52}
+.cam__scale line{stroke:#F2EFE8;stroke-width:1}
+.cam__scale text{font:500 10px var(--body);fill:#F2EFE8}
+.cam__needle{fill:var(--leaf-hot)}
+.cam__needle.is-off{fill:var(--amber)}
+.cam__recosd{display:none}
+.is-rec .cam__recosd{display:inline}
+.cam__recosd circle{fill:#C2553F;animation:camBlink2 .8s steps(2,jump-none) infinite}
+@keyframes camBlink2{to{fill-opacity:.15}}
+.cam__rev{display:none}
+.is-review .cam__rev{display:inline}
+.is-review .cam__osd,.is-review .cam__af,.is-review .cam__grid{display:none}
+.cam__rev-play{fill:var(--leaf-hot)}
+.cam__msg{opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.is-msg .cam__msg{opacity:1}
+.cam__msg rect{fill:#000;fill-opacity:.74}
+.cam__curtain{fill:var(--void);pointer-events:none;transform:scaleY(0);transform-origin:0 176px;transition:transform 90ms linear}
+.cam__curtain.is-shut{transform:scaleY(1);transition-duration:80ms}
+
+/* Thicker lines once the drawing is phone-sized */
+@media (max-width:600px){
+  .cam__svg .ln{stroke-width:2.6}
+  .cam__svg .cn{stroke-width:1.6}
+  .cam__knurl line{stroke-width:1.6}
+  .cam__print{font-size:12px}
+  .cam__af path{stroke-width:2.8}
+}
+
+/* ---------- Panel ---------- */
+.cam__panel{display:grid;gap:22px}
+.cam__lab{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;font-size:.875rem;font-weight:500;color:var(--smoke)}
+.cam__chips{display:flex;flex-wrap:wrap;gap:8px}
+.cam__chips button{min-height:42px;padding:8px 17px;border-radius:999px;border:1px solid var(--line-strong);font-size:.9375rem;font-weight:500;white-space:nowrap;transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+.cam__chips button:hover{border-color:var(--leaf);color:var(--leaf-hot)}
+.cam__chips--sm button{min-height:38px;padding:6px 14px;font-size:.875rem}
+.cam__chips button[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--void)}
+.cam__seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:3px;border:1px solid var(--line-strong);border-radius:999px}
+.cam__seg button{min-height:42px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.02em;color:var(--dim);transition:background .2s var(--ease),color .2s var(--ease)}
+.cam__seg button:hover{color:var(--bone);background:var(--leaf-wash)}
+.cam__seg button[aria-pressed="true"]{background:var(--leaf);color:var(--void)}
+.cam__hint{margin-top:10px;min-height:3.2em;font-size:.9375rem;line-height:1.5;color:var(--dim)}
+
+.cam__steps{border-top:1px solid var(--line)}
+.cam__step{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:9px 0;border-bottom:1px solid var(--line);transition:background .35s var(--ease)}
+.cam__step .cam__lab{grid-row:1;margin:0;font-size:1rem;color:var(--bone)}
+.cam__auto{grid-row:2;grid-column:1;font-size:.8125rem;color:var(--amber);visibility:hidden}
+.cam__step.is-auto .cam__auto{visibility:visible}
+.cam__ctlrow{grid-row:1 / span 2;grid-column:2;display:flex;align-items:center;gap:6px}
+.cam__btn{width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
+.cam__btn:hover:not(:disabled){border-color:var(--leaf);color:var(--leaf-hot);background:var(--leaf-wash)}
+.cam__btn:disabled{opacity:.32;cursor:not-allowed}
+.cam__val{min-width:5.4em;text-align:center;font-family:var(--display);font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cam__step.is-auto .cam__val{color:var(--smoke)}
+.cam__step.is-flash{background:rgba(217,162,74,.1)}
+
+.cam__evtxt{color:var(--bone);font-variant-numeric:tabular-nums}
+.cam__meter{position:relative;height:10px;border:1px solid var(--line-strong);border-radius:999px;background:linear-gradient(90deg,rgba(217,162,74,.28),transparent 30%,transparent 70%,rgba(217,162,74,.28))}
+.cam__meter-mid{position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--line-strong)}
+.cam__meter-dot{position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--leaf);transition:left .3s var(--ease),background .2s var(--ease)}
+.cam__meter-dot.is-off{background:var(--amber)}
+.cam__note{margin-top:12px;min-height:3.2em;font-size:.9375rem;line-height:1.5;color:var(--dim)}
+
+.cam__fire-row{display:flex;flex-wrap:wrap;gap:10px}
+.cam__fire{flex:1 1 12rem}
+.cam__play{flex:0 1 auto}
+.cam__play:disabled{opacity:.4;cursor:not-allowed}
+.cam__play:disabled:hover{border-color:var(--line-strong);color:inherit;background:none}
+.cam__count{margin-top:-8px;font-size:.875rem;color:var(--smoke)}
