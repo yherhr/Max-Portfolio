@@ -85,6 +85,25 @@ Every page outside the blog was written by a Python generator (`generator/` in t
 - A page edited by hand here will be overwritten the next time generator output is copied in. Make lasting changes in the generator.
 - When a fresh build is copied in, copy the contents of its `site/` folder over the top of this repository. Do **not** clear the repository first, as the delivery's own notes suggest: that would delete `content/` and `tools/`, and the blog with them. Then run `python3 tools/blog/build.py`, which puts the Blog links back into the navigation, footer, sitemap and site map page, and commit.
 
+## Interactive features
+
+Each practice page has one interactive section. Each lives in its own files, so a generator copy cannot overwrite it, but the page edits do get overwritten. After copying in a fresh generator build, put these three edits back on each page:
+
+| Page | Files | Section goes before |
+|---|---|---|
+| `photography.html` | `css/camera.css`, `js/camera.js` | "What I shoot" |
+| `automation.html` | `css/lab.css`, `js/plc.js` | "Questions about automation work" |
+| `video.html` | `css/lab.css`, `js/video.js` | "Questions about video" |
+| `web.html` | `css/lab.css`, `js/pageload.js` | "Recent web work" |
+
+1. A stylesheet link after the inline `<style>`: `<link rel="stylesheet" href="css/lab.css?v=HASH">`
+2. A script after `js/site.js`: `<script src="js/plc.js?v=HASH" defer></script>`
+3. The section itself, for example `<section class="sec lab-sec" id="plc-challenge" ...><div class="wrap">...<div class="plc" data-plc></div></div></section>`. The camera section uses the class `cam-sec` and the mount point `data-cam`. Video uses `data-vid`, and web uses `data-pl`.
+
+`HASH` is the first 10 characters of the file's SHA-1, as the `site.js` link already does: `sha1sum js/plc.js | cut -c1-10`. Change it whenever the file changes, or browsers keep the old copy.
+
+Each section stays hidden until its script runs, so a blocked script leaves nothing broken on the page.
+
 ## After a deploy
 
 1. `https://maxkmedia.com/` loads with the favicon in the tab.
