@@ -47,6 +47,7 @@ Contact: 0490 365 553, max@maxkmedia.com. ABN 47 419 910 441.
 
 ## Blog
 - [Blog: New Work, Shoots & Build Notes](https://maxkmedia.com/blog.html): News from Max K Media in Bathurst: new websites, recent shoots and notes on how the work gets done, for businesses across the Central West.
+- [Business Emails Going to Spam? SPF, DKIM and DMARC](https://maxkmedia.com/blog/business-emails-going-to-spam.html): Business emails going to spam or bouncing from Outlook and Gmail? What SPF, DKIM and DMARC are, how to check yours, and why website enquiries go missing too.
 - [PLC Remote Access: Set It Up Safely](https://maxkmedia.com/blog/plc-remote-access.html): PLC remote access is under active attack in 2026. How to find out what can reach your controllers, and a safer way to set up access for staff and integrators.
 - [Music in Business Videos: What You Can Legally Use](https://maxkmedia.com/blog/music-in-business-videos.html): Music in business videos for Australian small businesses: why your song may be blocked, which libraries are cleared, and when you need a licence.
 - [Website Accessibility Requirements in Australia](https://maxkmedia.com/blog/website-accessibility-requirements.html): Website accessibility requirements in Australia for small business: what the law says, why WCAG 2.2 AA is the target, and what to fix first.
