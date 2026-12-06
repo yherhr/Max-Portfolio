@@ -1,0 +1,26 @@
+# Response headers for every file Cloudflare serves from this repository.
+# Parsed by Workers static assets; this file is not itself published.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+# Caching. Filenames here are NOT content-hashed, so nothing gets `immutable`:
+# a replaced image under the same name must still reach returning visitors.
+# Browsers reuse the file for the max-age, then refresh it in the background.
+
+/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/og/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Every page loads JS as js/<name>.js?v=<hash>, so a change gets a new address.
+/js/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

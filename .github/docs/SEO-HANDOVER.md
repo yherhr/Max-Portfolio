@@ -5,7 +5,7 @@
 **Structure**
 
 - 84 indexable pages: home, 4 discipline pages (web, photography, video, automation), support, 6 web service pages, 48 service-by-town pages, 4 photography category pages, work index and 4 case studies, guides index and 6 guides, plus about, contact, questions, service areas, an HTML site map, privacy and image licensing.
-- All 210 addresses in the old sitemap still resolve. The 6 root pages and 48 town pages keep their addresses. The other 156 town addresses are instant redirects to the same service in the nearest of the 8 towns, each with a canonical pointing at its destination.
+- All 210 addresses in the old sitemap still resolve. The 6 root pages and 48 town pages keep their addresses. The other 156 town addresses 301 to the same service in the nearest of the 8 towns, via `_redirects` (Dec 2026; previously meta-refresh stub pages).
 - Three-level hierarchy for web services: `web.html`, then `services/<service>.html`, then `services/<service>-<town>.html`, with breadcrumbs and cross-links in both directions (same service in other towns, other services in the same town).
 
 **On every page**
