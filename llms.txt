@@ -48,6 +48,7 @@ Contact: 0490 365 553, max@maxkmedia.com. ABN 47 419 910 441.
 
 ## Blog
 - [Blog: New Work, Shoots & Build Notes](https://maxkmedia.com/blog.html): News from Max K Media in Bathurst: new websites, recent shoots and notes on how the work gets done, for businesses across the Central West.
+- [Citect SCADA Upgrade to AVEVA Plant SCADA 2026](https://maxkmedia.com/blog/citect-scada-upgrade.html): A Citect SCADA upgrade explained for small plants. Which old versions can go straight to Plant SCADA 2026, what was removed, licensing, and how to plan it.
 - [AI Product Photos: What Google and the Law Allow](https://maxkmedia.com/blog/ai-product-photos.html): AI product photos are quick and cheap. What Google Shopping requires, where Australian consumer law draws the line, and which shots still need a real camera.
 - [Business Emails Going to Spam? SPF, DKIM and DMARC](https://maxkmedia.com/blog/business-emails-going-to-spam.html): Business emails going to spam or bouncing from Outlook and Gmail? What SPF, DKIM and DMARC are, how to check yours, and why website enquiries go missing too.
 - [PLC Remote Access: Set It Up Safely](https://maxkmedia.com/blog/plc-remote-access.html): PLC remote access is under active attack in 2026. How to find out what can reach your controllers, and a safer way to set up access for staff and integrators.
