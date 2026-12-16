@@ -48,6 +48,7 @@ Contact: 0490 365 553, max@maxkmedia.com. ABN 47 419 910 441.
 
 ## Blog
 - [Blog: New Work, Shoots & Build Notes](https://maxkmedia.com/blog.html): News from Max K Media in Bathurst: new websites, recent shoots and notes on how the work gets done, for businesses across the Central West.
+- [Video Flickering Under LED Lights? The 50 Hz Fix](https://maxkmedia.com/blog/video-flicker-led-lights.html): Video flickering under LED lights in your shop, gym or workshop? Why Australian power causes it, the phone settings that fix it, and when to blame the lights.
 - [Remove a Fake Google Review: Report, Appeal, Reply](https://maxkmedia.com/blog/remove-fake-google-review.html): How to remove a fake Google review from your Business Profile: what Google takes down, how to report and appeal, extortion scams, and how to reply.
 - [Citect SCADA Upgrade to AVEVA Plant SCADA 2026](https://maxkmedia.com/blog/citect-scada-upgrade.html): A Citect SCADA upgrade explained for small plants. Which old versions can go straight to Plant SCADA 2026, what was removed, licensing, and how to plan it.
 - [AI Product Photos: What Google and the Law Allow](https://maxkmedia.com/blog/ai-product-photos.html): AI product photos are quick and cheap. What Google Shopping requires, where Australian consumer law draws the line, and which shots still need a real camera.
